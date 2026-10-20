@@ -770,6 +770,10 @@ if st.session_state.get("authentication_status"):
             # Garante que só aparecem nomes que também têm registros na planilha
             nomes_na_planilha = set(df['Nome'].unique())
             monitores_ativos = [n for n in monitores_ativos if n in nomes_na_planilha] or monitores_ativos
+            # Monitora com registros na planilha, mas sem conta de login
+            for n in nomes_na_planilha:
+                if " ".join(str(n).split()).upper() == "AGNES LOHAYNE PEREIRA OLIVEIRA" and n not in monitores_ativos:
+                    monitores_ativos = sorted(monitores_ativos + [n])
 
             m_sel = st.sidebar.multiselect("Filtrar Monitores", options=monitores_ativos)
             
