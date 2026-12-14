@@ -24,7 +24,7 @@ except:
 
 # --- CONFIGURAÇÃO DA PÁGINA ---
 st.set_page_config(
-    page_title="PET Saúde · Gestão Integrada",
+    page_title="PET S · Gestão Integrada",
     layout="wide",
     page_icon="pet-logo.png",
     initial_sidebar_state="expanded"
